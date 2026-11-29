@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frontend Starter – Eine klare Basis für deine Website</title>
+    <meta
+      name="description"
+      content="Ein schlanker Frontend-Starter für statische Websites mit HTML, Tailwind CSS und JavaScript."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:title" content="Frontend Starter – Eine klare Basis für deine Website" />
+    <meta
+      property="og:description"
+      content="Ein schlanker Frontend-Starter für statische Websites mit HTML, Tailwind CSS und JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <!-- Vor Veröffentlichung Canonical-URL, og:url und og:image mit echten URLs ergänzen. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <header id="seitenanfang" class="border-b border-line">
+      <nav class="page-width site-nav" aria-label="Hauptnavigation" data-navigation>
+        <a href="#seitenanfang" class="wordmark">frontend-starter</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          hidden
+          aria-controls="hauptmenue"
+          data-menu-button
+        >
+          Menü
+        </button>
+        <ul id="hauptmenue" class="site-links">
+          <li><a href="#konzept">Konzept</a></li>
+          <li><a href="#bausteine">Bausteine</a></li>
+          <li><a href="#einstieg">Einstieg</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="inhalt" tabindex="-1">
+      <section class="relative flex h-screen items-center justify-center py-32">
+        <div class="overflow-hidden">
+          <img
+            class="absolute inset-0 h-full w-full bg-cover bg-bottom object-cover"
+            src="src/assets/images/optimized/kukuru-cover.webp"
+            alt="build your website image"
+          />
+        </div>
+        <div class="container mx-auto">
+          <div class="relative text-center text-white">
+            <div class="mx-auto max-w-3xl">
+              <h2 class="text-3xl font-bold uppercase md:text-5xl">Coming soon</h2>
+              <p class="mt-8">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce ac mi lacus,
+                phasellus mollis et nibh et nibh et condimentum. Integer dui diam, ornare a sagittis
+                vel, suscipit et leo.
+              </p>
+            </div>
+
+            <div id="countdown" class="z-30 my-14">
+              <div class="flex flex-wrap items-center justify-center gap-5 xl:flex-nowrap">
+                <div class="flex h-20 w-20 items-center justify-center sm:h-36 sm:w-44">
+                  <div class="text-center">
+                    <span id="days" class="text-3xl text-white md:text-6xl">304</span>
+                    <p class="mt-2 text-base font-normal text-white">Days</p>
+                  </div>
+                </div>
+
+                <div class="flex h-20 w-20 items-center justify-center sm:h-36 sm:w-44">
+                  <div class="text-center">
+                    <span id="hours" class="text-3xl text-white md:text-6xl">21</span>
+                    <p class="mt-2 text-base font-normal text-white">Hours</p>
+                  </div>
+                </div>
+
+                <div class="flex h-20 w-20 items-center justify-center sm:h-36 sm:w-44">
+                  <div class="text-center">
+                    <span id="minutes" class="text-3xl text-white md:text-6xl">48</span>
+                    <p class="mt-2 text-base font-normal text-white">Minutes</p>
+                  </div>
+                </div>
+
+                <div class="flex h-20 w-20 items-center justify-center sm:h-36 sm:w-44">
+                  <div class="text-center">
+                    <span id="seconds" class="text-3xl text-white md:text-6xl">40</span>
+                    <p class="mt-2 text-base font-normal text-white">Seconds</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <h3 class="uppercase text-lg">Please subscribe to newsletter to get updates from us.</h3> -->
+            <form class="flex w-full items-center justify-center">
+              <div class="flex flex-wrap overflow-hidden rounded-lg md:flex-nowrap">
+                <input
+                  type="text"
+                  name="email"
+                  id="email"
+                  class="mb-5 w-full bg-white/40 px-4 py-3 text-sm text-white backdrop-blur-sm placeholder:text-gray-300 focus:ring-0 focus:outline-none sm:mb-0 sm:w-96 sm:border-0"
+                  placeholder="Email Address"
+                  autocomplete="off"
+                />
+                <button
+                  class="border-0 bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-all duration-500 hover:bg-blue-600"
+                >
+                  <span class="uppercase">Notify me!</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section
+        id="konzept"
+        class="bg-paper py-section"
+        aria-labelledby="konzept-titel"
+        tabindex="-1"
+      >
+        <div class="page-width grid items-start gap-4 md:grid-cols-2 md:gap-8">
+          <h2 id="konzept-titel">Schlank im Aufbau.</h2>
+          <p class="max-w-prose text-intro">
+            Ein reduziertes Setup mit klarer Struktur, das sich leicht verstehen, erweitern und an
+            dein Projekt anpassen lässt.
+          </p>
+        </div>
+      </section>
+      <section
+        id="bausteine"
+        class="bg-secondary py-section"
+        aria-labelledby="bausteine-titel"
+        tabindex="-1"
+      >
+        <div class="page-width">
+          <h2 id="bausteine-titel">Die Bausteine</h2>
+          <ul class="feature-list mt-6 grid gap-7 md:grid-cols-3">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
+                <path d="m12 12-8 8 8 8m16-16 8 8-8 8M24 8l-8 24" />
+              </svg>
+              <div>
+                <h3>HTML</h3>
+                <p>Eine klare Struktur für semantische und zugängliche Inhalte.</p>
+              </div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
+                <path d="M4 16q8-8 16 0t16 0M4 24q8-8 16 0t16 0" />
+              </svg>
+              <div>
+                <h3>Tailwind CSS</h3>
+                <p>Utility-Klassen und zentrale Design-Tokens für ein konsistentes Layout.</p>
+              </div>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
+                <rect x="5" y="5" width="30" height="30" rx="3" />
+                <path d="m13 22 5 5 9-12" />
+              </svg>
+              <div>
+                <h3>JavaScript</h3>
+                <p>Eigenständige Module ergänzen die Seite um gezielte Interaktionen.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section
+        id="einstieg"
+        class="bg-primary py-section text-canvas"
+        aria-labelledby="einstieg-titel"
+        tabindex="-1"
+      >
+        <div class="page-width flex flex-wrap items-center justify-between gap-5">
+          <h2 id="einstieg-titel">Bereit für dein Projekt?</h2>
+          <a class="button button-light" href="#seitenanfang">Zum Seitenanfang</a>
+        </div>
+      </section>
+    </main>
+    <footer class="page-width py-5 text-sm font-semibold">frontend-starter</footer>
+  </body>
+</html>
