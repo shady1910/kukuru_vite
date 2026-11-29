@@ -1,9 +1,9 @@
 {
-  "name": "frontend-starter",
+  "name": "kukuru-vite",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Statische Single-Page-Websites mit Vite, Tailwind CSS und Vanilla JavaScript.",
+  "description": "Website der kukuru House-Eventreihe aus Moers.",
   "engines": {
     "node": "^22.16.0 || ^24.0.0 || ^26.0.0"
   },

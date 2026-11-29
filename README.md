@@ -1,9 +1,8 @@
-# frontend-starter
+# kukuru
 
-Diese Vorlage ist der Ausgangspunkt für eine statische, responsive Website mit einer einzelnen
-HTML-Seite. Die Beispielseite zeigt ein Layout mit klassischen HTML-Sektionen, einem lokal
-eingebundenen WebP-Bild und einem mobil einklappbaren Menü. Inhalte und Ankerlinks sind auch bei
-deaktiviertem JavaScript nutzbar.
+kukuru ist eine House-Eventreihe aus Moers. Die Website zeigt kommende Veranstaltungen und
+Rückblicke auf vergangene Events. Die Hauptnavigation und die Links zu den Veranstaltungsquellen
+funktionieren auch ohne JavaScript.
 
 Der Stack besteht aus HTML5, CSS, Tailwind CSS 4, Vanilla JavaScript mit ES-Modulen, Vite und npm.
 Alle npm-Pakete sind Entwicklungsabhängigkeiten. Für die Veröffentlichung genügt ein statischer
@@ -13,7 +12,7 @@ Webserver.
 
 - Node.js 22 LTS ab **22.16.0**. Die Datei `.nvmrc` wählt die 22er-Linie. Verwende einen
   aktuellen Patchstand dieser Linie. Das Feld `engines` erlaubt zusätzlich Node.js 24 und 26 LTS.
-- npm als Paketmanager. Die Vorlage wurde mit Node.js 22.16.0 und npm 11.6.2 geprüft.
+- npm als Paketmanager. Das Projekt wurde mit Node.js 22.16.0 und npm 11.6.2 geprüft.
 - Die Chromium-Headless-Umgebung von Playwright für die Browserprüfungen.
 
 Öffne den Projektordner im Terminal. Wenn du nvm und Node.js 22 bereits installiert hast, wähle die
@@ -34,10 +33,10 @@ reproduzierbare Installationen und versioniere `package-lock.json` zusammen mit 
 ## Projektstruktur
 
 ```text
-frontend-starter/
+kukuru_vite/
 ├── .vscode/                     Editor-Einstellungen und Erweiterungen
 ├── public/                      Statische Dateien, die Vite unverändert kopiert
-│   ├── favicon.svg
+│   ├── icon.png
 │   └── robots.txt
 ├── src/
 │   ├── assets/
@@ -48,7 +47,7 @@ frontend-starter/
 │   ├── css/main.css             Tailwind-Einstieg, Design-Tokens und eigene Stile
 │   └── js/
 │       ├── main.js              Moduleinstieg der Website
-│       └── modules/navigation.js
+│       └── modules/             Flamingo-Animation und Rückblickdialog
 ├── scripts/                     Bildoptimierung und Bereinigung
 ├── tests/accessibility.spec.js  Automatisierte Browserprüfungen
 ├── index.html                    Einstieg und vollständiger Seiteninhalt
@@ -90,14 +89,13 @@ Die Originale, WebP-Dateien und VS-Code-Konfigurationen können versioniert werd
 4. Führe `npm run format` und `npm run check` aus.
 5. Erzeuge `dist/` mit `npm run build` und kontrolliere die Ausgabe mit `npm run preview`.
 
-Die Navigation ist ein normaler Satz von Ankerlinks. Das Modul macht auf kleinen Viewports daraus
-ein aufklappbares Menü. Es synchronisiert `aria-expanded`, schließt bei Escape und setzt den Fokus
-dabei zurück auf den Menübutton. Ändere einen Navigations-Breakpoint im Stylesheet und im Modul
-gemeinsam. Für weitere Funktionen nutze die nativen Elemente und Ereignisse des Browsers.
+Die Hauptnavigation verwendet native Ankerlinks. Der Flamingo im Hero bewegt sich bei erlaubter
+Animation in einer Sieben-Sekunden-Schleife. Rückblickkarten öffnen einen nativen Dialog und
+verweisen ohne JavaScript auf die jeweiligen Quellen.
 
 ### Formatierung, Linting und VS Code
 
-Öffne `frontend-starter/` als Workspace und installiere die empfohlenen Erweiterungen aus
+Öffne `kukuru_vite/` als Workspace und installiere die empfohlenen Erweiterungen aus
 `.vscode/extensions.json`. Prettier übernimmt das Formatieren beim Speichern. EditorConfig
 vereinheitlicht Einrückung, UTF-8 und LF-Zeilenenden. ESLint, Stylelint und HTMLHint zeigen
 Diagnosen an. Tailwind CSS IntelliSense verwendet `src/css/main.css`.
@@ -118,33 +116,9 @@ Konfiguration liegt in `src/css/main.css`. `@source` legt die durchsuchten Quell
 weitere Quellpfade dort, wenn dein Projekt zusätzliche HTML- oder JavaScript-Dateien außerhalb
 der bestehenden Pfade erhält.
 
-Im `@theme`-Block liegen die zentralen Farben für Primär-, Sekundär- und Akzentflächen,
-Hintergründe und Text, die Schriftfamilie und Schriftgrößen, Abstände, Radien, Schatten und die
-Containerbreite. Nutze die Variablen direkt in CSS, etwa `var(--color-primary)`, oder über
-Utilities wie `bg-primary`, `text-intro` und `py-section`. Eigene Grundregeln liegen in
-`@layer base`, wiederverwendbare Klassen in `@layer components`. Halte Utility-Namen in
-JavaScript vollständig ausgeschrieben, damit Tailwind sie bei der Quellanalyse erkennen kann.
-Prettier sortiert Klassen anhand desselben Stylesheets, das Vite verarbeitet.
-
-### Lokale Schriften
-
-Die Vorlage nutzt Systemschriftarten. Wenn du eine Schrift mit passender Weblizenz einbindest,
-lege sie als WOFF2 in `src/assets/fonts/` ab. Ergänze je nach verfügbarer Schrift und
-Schriftgewicht einen passenden `@font-face`-Block und ändere `--font-sans` im Theme.
-
-```css
-@font-face {
-  font-family: 'Projektschrift';
-  src: url('../assets/fonts/projektschrift.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-```
-
-Der Pfad und der Gewichtsbereich illustrieren eine lokal installierte variable Schrift und sind
-an die tatsächlich vorhandene Datei anzupassen. Vite übernimmt den relativen Pfad und Hash im
-Produktions-Build.
+Die kukuru-Design-Tokens und Komponentenregeln liegen in `src/css/main.css`. Das Blatt bindet
+Archivo und Space Grotesk aus `src/assets/fonts/` ein. Prettier sortiert Klassen anhand desselben
+Stylesheets, das Vite verarbeitet.
 
 ## Bildoptimierung
 
@@ -172,14 +146,14 @@ Quellen mit erzeugter oder bestätigter aktueller Ausgabe. Bei sehr kleinen oder
 komprimierten Quellen kann die Ersparnis negativ sein.
 
 Binde verwendete Bilder direkt aus `src/assets/images/optimized/` ein. Vite nimmt referenzierte
-Dateien in den Build auf. Die Beispielseite nutzt eine lokale, generierte Hero-Grafik:
+Dateien in den Build auf. Das Hero-Artwork wird aus dem vorhandenen WebP geladen:
 
 ```html
 <img
-  src="/src/assets/images/optimized/hero.webp"
-  alt="Grüner Bogen, gefaltete Fläche, orangefarbene Kugel und heller Würfel im Seitenlicht"
-  width="1402"
-  height="1122"
+  src="/src/assets/images/optimized/kukuru-cover.webp"
+  alt=""
+  width="1536"
+  height="1024"
   fetchpriority="high"
 />
 ```
@@ -203,7 +177,8 @@ Dateien in den Build auf. Die Beispielseite nutzt eine lokale, generierte Hero-G
 `127.0.0.1:4174`. Playwright beendet den Testserver nach dem Lauf. Chromium prüft Desktop und
 einen mobilen Viewport. axe scannt die unterstützten A- und AA-Regeln aus WCAG 2.0, 2.1 und 2.2
 einschließlich der Zielgröße. Die Suite prüft zusätzlich den Skip-Link, die Tastaturbedienung
-des mobilen Menüs und die Ankerlinks ohne JavaScript. Bei Funden zeigt der Test die Regel und
+der mobilen Navigation, den Rückblickdialog, die Flamingo-Animation und die Ankerlinks ohne
+JavaScript. Bei Funden zeigt der Test die Regel und
 betroffene HTML-Elemente. Der Bericht liegt in `playwright-report/`.
 
 Automatisierte Tests ersetzen keine vollständige manuelle Barrierefreiheitsprüfung und
@@ -220,18 +195,18 @@ npm run preview
 ```
 
 Vite bündelt und minifiziert CSS und JavaScript. Das Stylesheet liegt unter `dist/assets/styles.css`.
-JavaScript und andere verarbeitete Assets erhalten Dateinamen mit Hashes. Dateien aus `public/`
+JavaScript liegt unter `dist/assets/script.js`. Vite versieht verarbeitete Bilder und Schriften mit Dateihashes. Dateien aus `public/`
 werden mit ihren festen Namen kopiert. Lade den **Inhalt von
 `dist/`** per Hosting-Dateimanager, SFTP oder deinem Deployment-Workflow auf den Webserver.
 Der Zielordner muss `index.html` als Indexdatei ausliefern. Hosts können die Dateitypen aus den
 Endungen ableiten. Die Site benötigt weder Node.js auf dem Server noch Routing-Rewrites.
 
-Der Vite-Standard dieser Vorlage ist `base: './'`. Dadurch verwendet die erzeugte HTML-Datei
+Die Vite-Konfiguration verwendet `base: './'`. Dadurch verwendet die erzeugte HTML-Datei
 relative Asset-URLs. Derselbe Build funktioniert in der Domainwurzel und in einem
 Unterverzeichnis wie `/projekt/`. Öffne Unterverzeichnisse mit abschließendem Slash oder mit
 `/projekt/index.html`. Konfiguriere andernfalls eine Weiterleitung, damit der Browser relative
-Pfade auf der richtigen Ebene auflöst. Teste über HTTP mit `npm run preview` oder auf dem
-Webserver, da Modulskripte bei `file://` an Browser-Sicherheitsregeln scheitern können.
+Pfade auf der richtigen Ebene auflöst. Teste über HTTP mit `npm run preview` oder auf dem Webserver. Die Vite-Konfiguration erzeugt
+zusätzlich einen Build, der sich lokal über `file://` öffnen lässt.
 
 Für eine dauerhaft bekannte Deployment-URL kannst du mit
 `npm run build -- --base=/projekt/` einen festen Basispfad setzen. Dieser Build ist an den Pfad
@@ -239,45 +214,3 @@ gebunden. Vite passt statisch erkannte URLs in HTML, CSS und Modul-Imports an. F
 zusammengesetzte Asset-URLs nutze `import.meta.env.BASE_URL`. Öffentliche Canonical- und Open-Graph-
 URLs sowie Sitemap-Pfade setzt du nach dem tatsächlichen Hosting-Standort. Siehe
 [Vite zur relativen Base](https://vite.dev/guide/build#relative-base).
-
-### Suchmaschinen und Metadaten
-
-Die Beispielseite enthält `noindex, follow`. Die mitgelieferte `robots.txt` erlaubt das Crawlen,
-damit Suchmaschinen die Meta-Direktive lesen können. Entferne `noindex`, sobald die fertige
-Website indexiert werden soll. Prüfe gleichzeitig Robots-Meta, eventuelle `X-Robots-Tag`-Header
-und die Datei `/robots.txt` im **Wurzelverzeichnis der Domain**. Bei Unterverzeichnis-Hosting
-gilt die Robots-Datei der Domain. Die mitgebaute Datei im Unterverzeichnis wird dafür nicht
-herangezogen.
-
-Ergänze bei Veröffentlichung die tatsächliche absolute Canonical-URL, `og:url` und
-`og:image`. Ergänze eine Sitemap mit echten URLs bei Bedarf und verlinke sie in der
-Robots-Datei der Domain. Verwende strukturierte Daten nur, wenn sie zu den veröffentlichten
-Inhalten passen. Lege bei Bedarf vor dem Launch fest, ob Suchmaschinen die Website aufnehmen
-sollen.
-
-## Vorlage für ein neues Projekt verwenden
-
-Kopiere die Projektdateien in einen neuen Ordner oder übernimm sie über GitHub. Benenne das Paket
-in `package.json` um und führe `npm install --package-lock-only` aus, um den Namen im Lockfile zu
-synchronisieren. Verwende danach wieder `npm ci`.
-
-Für ein [GitHub Template Repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository)
-lege später ein Repository namens `frontend-starter` an, übertrage deinen gewünschten
-Quellstand und aktiviere in dessen Einstellungen **Template repository**. Neue Projekte können
-anschließend über **Use this template** erstellt werden.
-
-### Checkliste vor der Veröffentlichung
-
-- [ ] Projektname in Paketmetadaten, Lockfile und sichtbarer Website angepasst
-- [ ] Seitentitel und Meta Description angepasst
-- [ ] Sprachdeklaration geprüft
-- [ ] Favicon ersetzt
-- [ ] Design-Tokens angepasst
-- [ ] Bilder optimiert, Bilddimensionen und Alternativtexte geprüft
-- [ ] Barrierefreiheit automatisiert und manuell geprüft
-- [ ] Indexierungseinstellungen und Robots-Datei der Domain geprüft
-- [ ] Canonical-URL ergänzt
-- [ ] Open-Graph-Angaben einschließlich Seiten-URL und Vorschaubild ergänzt
-- [ ] Sitemap und strukturierte Daten bei Bedarf ergänzt
-- [ ] Qualitätsprüfungen erfolgreich
-- [ ] Produktions-Build erfolgreich und unter der vorgesehenen Ziel-URL geprüft
