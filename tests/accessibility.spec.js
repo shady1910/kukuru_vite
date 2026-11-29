@@ -93,6 +93,27 @@ test('Bei reduzierter Bewegung bleibt der Hero statisch', async ({ page }) => {
   await expect(page.locator('.flamingo-motion')).toBeHidden();
 });
 
+test('Flamingo-Ausschnitt behält am mobilen Breakpoint seine Höhe und Skalierung', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 621, height: 900 });
+  await page.goto('/');
+  await page.locator('body').evaluate((body) => body.ownerDocument.fonts.ready);
+  const frame = page.locator('.hero-art');
+  const image = page.locator('.hero-picture');
+  const desktopFrame = await frame.boundingBox();
+  const desktopImage = await image.boundingBox();
+
+  await page.setViewportSize({ width: 620, height: 900 });
+  const mobileFrame = await frame.boundingBox();
+  const mobileImage = await image.boundingBox();
+
+  expect(mobileFrame.height).toBe(desktopFrame.height);
+  expect(mobileImage.width).toBeCloseTo(desktopImage.width);
+  expect(mobileImage.height).toBeCloseTo(desktopImage.height);
+  expect(mobileImage.y).toBeCloseTo(desktopImage.y);
+});
+
 test.describe('Bei erlaubter Bewegung', () => {
   test.use({ reducedMotion: 'no-preference' });
 

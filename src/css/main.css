@@ -248,17 +248,21 @@ button {
 
 .hero-art {
   display: grid;
-  place-items: end;
+  place-items: start end;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 13%);
   container-type: size;
 }
 
+/* Crop the artwork and motion layers together so they stay aligned. */
 .hero-artwork {
+  --hero-artwork-width: max(104cqw, calc(104cqh * var(--hero-art-ratio)));
+
   position: relative;
-  width: min(100%, calc(100cqh * var(--hero-art-ratio)));
-  max-height: 100%;
+  inset-inline-start: calc((var(--hero-artwork-width) - 100cqw) * 0.25);
+  width: var(--hero-artwork-width);
   aspect-ratio: var(--hero-art-ratio);
-  mask-image: linear-gradient(90deg, transparent, black 13%);
 }
 
 .hero-picture {
@@ -931,29 +935,6 @@ button {
 
   .header-social span:last-child {
     display: none;
-  }
-
-  .hero {
-    --hero-art-top: 1.625rem;
-  }
-
-  .hero-art {
-    top: var(--hero-art-top);
-    bottom: auto;
-    aspect-ratio: var(--hero-art-ratio);
-  }
-
-  .hero-artwork {
-    width: 100%;
-    mask-image: linear-gradient(transparent, black 5%, black 97%, transparent);
-  }
-
-  .hero::after {
-    background: var(--hero-top-shade);
-  }
-
-  .hero-inner {
-    padding-block: calc(var(--hero-art-top) + 100vw / var(--hero-art-ratio) + 1.25rem) 5rem;
   }
 
   .hero h1 {

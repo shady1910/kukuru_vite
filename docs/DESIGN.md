@@ -277,7 +277,7 @@ Der Hero füllt mindestens die sichtbare Viewport-Höhe und wächst bei Bedarf m
 
 ### Mobile
 
-- Hero-Artwork oberhalb des Textinhalts positionieren.
+- Das Hero-Artwork auch auf Mobilgeräten über die volle Hero-Höhe hinter dem Text zeigen.
 - Hero H1: `clamp(4.5rem, 17vw, 6.6rem)`.
 - Hero Subheadline: `clamp(1.76rem, 7vw, 2.6rem)`.
 - Event-Bereich einspaltig darstellen.
@@ -460,7 +460,7 @@ Bestehendes Asset:
 - Originalgröße: 1536 × 1024px
 - Flamingo als charakteristisches visuelles Motiv
 - Dunkle, kontrastreiche Festivalästhetik
-- Artwork nicht unnötig beschneiden
+- Den Bildbereich formatfüllend beschneiden. Den Ausschnitt auf Kopf und Flügel des Flamingos ausrichten.
 - Lesbarkeit der darüberliegenden Typografie sicherstellen
 - Bestehende Masken und Farbverläufe berücksichtigen
 
