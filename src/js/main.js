@@ -1,4 +1,10 @@
-import { setupNavigation } from './modules/navigation.js';
+import { setupHeroMotion } from './modules/hero-motion.js';
+import { setupMemoryDialog } from './modules/memory-dialog.js';
 
-const navigation = document.querySelector('[data-navigation]');
-if (navigation) setupNavigation(navigation);
+const hero = document.querySelector('.hero');
+if (hero) setupHeroMotion(hero);
+
+const dialog = document.querySelector('.memory-dialog');
+if (typeof dialog?.showModal === 'function') {
+  setupMemoryDialog(dialog, document.querySelectorAll('[data-memory]'));
+}

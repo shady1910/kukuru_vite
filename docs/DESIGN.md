@@ -454,7 +454,7 @@ Regeln:
 
 Bestehendes Asset:
 
-`assets/kukuru-cover.webp`
+`src/assets/images/optimized/kukuru-cover.webp`
 
 - Seitenverhältnis: 3:2
 - Originalgröße: 1536 × 1024px
@@ -581,7 +581,7 @@ Die Kommunikation erfolgt grundsätzlich auf Deutsch.
 - HTML5
 - Vanilla JavaScript
 - Tailwind CSS 4
-- Tailwind CLI
+- Vite
 - npm
 - Prettier
 - ESLint
@@ -590,21 +590,21 @@ Die Kommunikation erfolgt grundsätzlich auf Deutsch.
 
 ### Relevant Files
 
-| Datei        | Aufgabe                         |
-| ------------ | ------------------------------- |
-| `index.html` | Seitenstruktur und Inhalte      |
-| `style.css`  | Zentrales Quell-Stylesheet      |
-| `site.css`   | Generiertes Stylesheet          |
-| `script.js`  | Interaktionen und Dialoglogik   |
-| `assets/`    | Bilder, Schriftarten und Medien |
-| `DESIGN.md`  | Gestalterische Vorgaben         |
-| `AGENTS.md`  | Arbeitsanweisungen für Codex    |
+| Datei                    | Aufgabe                       |
+| ------------------------ | ----------------------------- |
+| `index.html`             | Seitenstruktur und Inhalte    |
+| `src/css/main.css`       | Zentrales Quell-Stylesheet    |
+| `dist/assets/styles.css` | Generiertes Stylesheet        |
+| `src/js/`                | Interaktionen und Dialoglogik |
+| `src/assets/`            | Bilder und Schriftarten       |
+| `DESIGN.md`              | Gestalterische Vorgaben       |
+| `AGENTS.md`              | Arbeitsanweisungen für Codex  |
 
 ### CSS Architecture
 
-- `style.css` ist die technische Single Source of Truth.
-- `site.css` wird durch den Build generiert.
-- `site.css` niemals manuell bearbeiten.
+- `src/css/main.css` ist die technische Single Source of Truth.
+- `dist/assets/styles.css` wird durch den Build generiert.
+- `dist/assets/styles.css` niemals manuell bearbeiten.
 - Bestehende CSS-Variablen in `:root` wiederverwenden.
 - Bestehende semantische Komponentenklassen erhalten.
 - Tailwind-Utilities einsetzen, wenn sie sinnvoll sind.
@@ -648,7 +648,7 @@ Bestehende komponentenspezifische Farbverläufe, Masken und Backdrop-Effekte ble
 Vor jeder gestalterischen Änderung:
 
 1. Diese Datei vollständig lesen.
-2. Bestehende Komponenten in `index.html` und `style.css` prüfen.
+2. Bestehende Komponenten in `index.html` und `src/css/main.css` prüfen.
 3. Vorhandene Design-Tokens wiederverwenden.
 4. Die bestehende visuelle Identität erhalten.
 5. Änderungen möglichst lokal und gezielt umsetzen.
@@ -674,7 +674,7 @@ https://github.com/shady1910/kukuru
 
 Design Source:
 
-`style.css`
+`src/css/main.css`
 
 HTML Reference:
 

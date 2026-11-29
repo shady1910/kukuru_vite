@@ -30,49 +30,109 @@ test('Startseite erfüllt die automatisiert prüfbaren axe-Regeln', async ({ pag
 test('Skip-Link setzt den Tastaturfokus auf den Hauptinhalt', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', { name: 'Zum Inhalt springen' });
+  const skip = page.getByRole('link', { name: 'Zum Inhalt', exact: true });
   await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
 });
 
-test('Mobiles Menü lässt sich mit der Tastatur bedienen', async ({ isMobile, page }) => {
+test('Mobile Hauptnavigation erreicht beide Bereiche per Tastatur', async ({ isMobile, page }) => {
   test.skip(!isMobile, 'Diese Interaktion wird im mobilen Viewport geprüft.');
-  await page.goto('/');
-  const button = page.getByRole('button', { name: 'Menü' });
-  const link = page.getByRole('link', { name: 'Konzept' });
+  const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
 
-  for (let step = 0; step < 3; step += 1) await page.keyboard.press('Tab');
-  await expect(button).toBeFocused();
-  await expect(button).toHaveAttribute('aria-expanded', 'false');
-  await expect(link).toBeHidden();
+  for (const [label, fragment, region, tabCount] of [
+    ['Events', '#events', /Nächste Events/, 3],
+    ['Impressionen', '#impressionen', /So war’s/, 4],
+  ]) {
+    await page.goto('/');
+    for (let step = 0; step < tabCount; step += 1) await page.keyboard.press('Tab');
+    await expect(navigation.getByRole('link', { name: label })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL((url) => url.hash === fragment);
+    await expect(page.getByRole('region', { name: region })).toBeFocused();
+  }
+});
+
+test('Rückblickdialog lässt sich per Tastatur bedienen und gibt den Fokus zurück', async ({
+  page,
+}) => {
+  await page.goto('/#impressionen');
+  const dialog = page.getByRole('dialog');
+  const photo = dialog.getByRole('img');
+  const openAir = page.locator('[data-memory="openair"]');
+  const winter = page.locator('[data-memory="winter"]');
+
+  await openAir.focus();
   await page.keyboard.press('Enter');
-  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(dialog.getByRole('heading', { name: 'Open Air' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Rückblick schließen' })).toBeFocused();
+  await expect(photo).toHaveJSProperty('complete', true);
+  await expect(photo).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Zum Rückblick' })).toHaveAttribute(
+    'href',
+    await openAir.getAttribute('href'),
+  );
   await expectNoViolations(page);
-  await page.keyboard.press('Tab');
-  await expect(link).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(button).toBeFocused();
-  await expect(link).toBeHidden();
-  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(dialog).toBeHidden();
+  await expect(openAir).toBeFocused();
 
-  await page.keyboard.press('Space');
   await page.keyboard.press('Tab');
+  await expect(winter).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#konzept$/);
-  await expect(page.getByRole('region', { name: 'Schlank im Aufbau.' })).toBeFocused();
-  await expect(link).toBeHidden();
+  await expect(dialog.getByRole('heading', { name: 'Winter Afterwork' })).toBeVisible();
+  await expect(photo).toBeHidden();
+  await dialog.getByRole('button', { name: 'Rückblick schließen' }).click();
+  await expect(winter).toBeFocused();
+});
+
+test('Bei reduzierter Bewegung bleibt der Hero statisch', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-picture')).toBeVisible();
+  await expect(page.locator('.motion-toggle')).toBeHidden();
+  await expect(page.locator('.flamingo-motion')).toBeHidden();
+});
+
+test.describe('Bei erlaubter Bewegung', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('Flamingo-Animation lässt sich pausieren und fortsetzen', async ({ page }) => {
+    await page.goto('/');
+    const motion = page.locator('.flamingo-motion');
+    const toggle = page.getByRole('button', { name: 'Flamingo-Animation pausieren' });
+    const playStates = () =>
+      motion.evaluate((el) =>
+        ['::before', '::after'].map(
+          (part) => el.ownerDocument.defaultView.getComputedStyle(el, part).animationPlayState,
+        ),
+      );
+
+    await expect(toggle).toBeVisible();
+    await expect.poll(playStates).toEqual(['running', 'running']);
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('button', { name: 'Flamingo-Animation fortsetzen' })).toBeFocused();
+    await expect.poll(playStates).toEqual(['paused', 'paused']);
+    await page.keyboard.press('Enter');
+    await expect(toggle).toBeFocused();
+    await expect.poll(playStates).toEqual(['running', 'running']);
+  });
 });
 
 test.describe('Ohne JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
+  test.use({ javaScriptEnabled: false, reducedMotion: 'no-preference' });
 
-  test('Direktlinks und Inhalt bleiben erreichbar', async ({ page }) => {
+  test('Ankerlinks und externe Rückblickquellen bleiben verfügbar', async ({ page }) => {
     await page.goto('/');
     const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
-    await expect(navigation.getByRole('button')).toBeHidden();
-    await expect(navigation.getByRole('link', { name: 'Bausteine' })).toBeVisible();
-    await navigation.getByRole('link', { name: 'Bausteine' }).click();
-    await expect(page).toHaveURL(/#bausteine$/);
+    await expect(page.locator('.motion-toggle')).toBeHidden();
+    await navigation.getByRole('link', { name: 'Impressionen' }).click();
+    await expect(page).toHaveURL(/#impressionen$/);
+    await expect(page.getByRole('region', { name: /So war’s/ })).toBeVisible();
+    const cards = page.locator('[data-memory]');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      await expect(card).toHaveAttribute('href', /^https:\/\//);
+    }
   });
 });
