@@ -506,7 +506,7 @@ Animationen sollen die Festivalatmosphäre unterstützen, ohne von den Inhalten 
 - Animationsdauer: 7 Sekunden
 - Timing: Ease-in-out
 - Wiederholende, subtile Bewegungen
-- Manuell pausierbare Animation
+- Endlosschleife, wenn das System keine reduzierte Bewegung anfordert
 - Button-Hover mit vertikaler Bewegung
 - Bildvergrößerung im Archiv
 - Rotation der Plus-Indikatoren
@@ -517,9 +517,9 @@ Animationen sollen die Festivalatmosphäre unterstützen, ohne von den Inhalten 
 - Bild-Hover: 420ms.
 - Bevorzugt `transform` und `opacity` animieren.
 - Keine störenden Scroll-Animationen hinzufügen.
-- Keine automatisch abgespielten Audioinhalte.
+- Der Spotify-Player startet automatisch, wenn der Browser Autoplay erlaubt.
 - `prefers-reduced-motion` berücksichtigen.
-- Kontinuierliche Animationen müssen pausierbar sein.
+- Kontinuierliche Animationen müssen pausierbar sein. Für die Flamingo-Animation gilt als Ausnahme die Systemeinstellung für reduzierte Bewegung.
 - Inhalte müssen auch ohne Animation vollständig zugänglich bleiben.
 
 ## 11. Accessibility
