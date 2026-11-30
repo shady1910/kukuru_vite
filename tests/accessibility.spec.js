@@ -1,6 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.route('https://open.spotify.com/embed/iframe-api/v1', (route) => route.abort());
+  await page.route('https://open.spotify.com/embed/playlist/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><html lang="de"><title>Spotify-Player</title></html>',
+    }),
+  );
+});
+
 async function expectNoViolations(page) {
   const { violations } = await new AxeBuilder({ page })
     .options({
@@ -89,7 +99,6 @@ test('Rückblickdialog lässt sich per Tastatur bedienen und gibt den Fokus zur�
 test('Bei reduzierter Bewegung bleibt der Hero statisch', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero-picture')).toBeVisible();
-  await expect(page.locator('.motion-toggle')).toBeHidden();
   await expect(page.locator('.flamingo-motion')).toBeHidden();
 });
 
@@ -114,39 +123,30 @@ test('Flamingo-Ausschnitt behält am mobilen Breakpoint seine Höhe und Skalieru
   expect(mobileImage.y).toBeCloseTo(desktopImage.y);
 });
 
-test.describe('Bei erlaubter Bewegung', () => {
-  test.use({ reducedMotion: 'no-preference' });
-
-  test('Flamingo-Animation lässt sich pausieren und fortsetzen', async ({ page }) => {
-    await page.goto('/');
-    const motion = page.locator('.flamingo-motion');
-    const toggle = page.getByRole('button', { name: 'Flamingo-Animation pausieren' });
-    const playStates = () =>
-      motion.evaluate((el) =>
-        ['::before', '::after'].map(
-          (part) => el.ownerDocument.defaultView.getComputedStyle(el, part).animationPlayState,
-        ),
-      );
-
-    await expect(toggle).toBeVisible();
-    await expect.poll(playStates).toEqual(['running', 'running']);
-    await toggle.focus();
-    await page.keyboard.press('Space');
-    await expect(page.getByRole('button', { name: 'Flamingo-Animation fortsetzen' })).toBeFocused();
-    await expect.poll(playStates).toEqual(['paused', 'paused']);
-    await page.keyboard.press('Enter');
-    await expect(toggle).toBeFocused();
-    await expect.poll(playStates).toEqual(['running', 'running']);
-  });
-});
-
 test.describe('Ohne JavaScript', () => {
   test.use({ javaScriptEnabled: false, reducedMotion: 'no-preference' });
+
+  test('Flamingo-Animation läuft ohne Schaltfläche in einer Endlosschleife', async ({ page }) => {
+    await page.goto('/');
+    const motion = page.locator('.flamingo-motion');
+    await expect(motion).toBeVisible();
+    await expect(page.locator('.motion-toggle')).toHaveCount(0);
+
+    const animations = await motion.evaluate((element) =>
+      element.getAnimations({ subtree: true }).map((animation) => ({
+        state: animation.playState,
+        iterations: animation.effect.getTiming().iterations,
+      })),
+    );
+    expect(animations).toEqual([
+      { state: 'running', iterations: Infinity },
+      { state: 'running', iterations: Infinity },
+    ]);
+  });
 
   test('Ankerlinks und externe Rückblickquellen bleiben verfügbar', async ({ page }) => {
     await page.goto('/');
     const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' });
-    await expect(page.locator('.motion-toggle')).toBeHidden();
     await navigation.getByRole('link', { name: 'Impressionen' }).click();
     await expect(page).toHaveURL(/#impressionen$/);
     await expect(page.getByRole('region', { name: /So war’s/ })).toBeVisible();
