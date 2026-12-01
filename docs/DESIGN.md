@@ -454,11 +454,11 @@ Regeln:
 
 Bestehendes Asset:
 
-`src/assets/images/optimized/kukuru-cover.webp`
+`src/assets/images/optimized/kukuru-flamingo.webp`
 
 - Seitenverhältnis: 3:2
 - Originalgröße: 1536 × 1024px
-- Flamingo als charakteristisches visuelles Motiv
+- Pinker Flamingo im Stil einer 3D-Animationsfigur mit facettierten, geschichteten Federn und einem großen, glänzenden Auge
 - Dunkle, kontrastreiche Festivalästhetik
 - Den Bildbereich formatfüllend beschneiden. Den Ausschnitt auf Kopf und Flügel des Flamingos ausrichten.
 - Lesbarkeit der darüberliegenden Typografie sicherstellen
