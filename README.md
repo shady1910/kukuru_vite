@@ -150,7 +150,7 @@ Dateien in den Build auf. Das Hero-Artwork wird aus dem vorhandenen WebP geladen
 
 ```html
 <img
-  src="/src/assets/images/optimized/kukuru-cover.webp"
+  src="/src/assets/images/optimized/kukuru-flamingo.webp"
   alt=""
   width="1536"
   height="1024"

@@ -296,7 +296,8 @@ button {
       content: '';
       position: absolute;
       inset: 0;
-      background: url('../assets/images/optimized/kukuru-cover.webp') center / 100% 100% no-repeat;
+      background: url('../assets/images/optimized/kukuru-flamingo.webp') center / 100% 100%
+        no-repeat;
       animation-duration: 7s;
       animation-timing-function: ease-in-out;
       animation-iteration-count: infinite;
@@ -323,7 +324,7 @@ button {
   }
 
   42% {
-    transform: translateY(-1.4%) rotate(-3.1deg) scale(1.045);
+    transform: translateY(-0.7%) rotate(-1.5deg) scale(1.02);
   }
 }
 
@@ -334,7 +335,7 @@ button {
   }
 
   53% {
-    transform: translate(0.5%, 1.2%) rotate(-2.2deg) scale(1.02);
+    transform: translate(0.25%, 0.6%) rotate(-1.1deg) scale(1.01);
   }
 }
 
@@ -904,6 +905,10 @@ button {
 
   .header-social span:last-child {
     display: none;
+  }
+
+  .hero {
+    --hero-side-shade: radial-gradient(ellipse 110% 30% at 20% 47%, #150a1bcc 48%, transparent);
   }
 
   .hero h1 {
